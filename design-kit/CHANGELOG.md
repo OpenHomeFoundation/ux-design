@@ -16,6 +16,7 @@ Built from the frontend release `20261125.5` (da96e343e7). `@mdi/svg` is still 7
 - The frontend removed `ha-list` and `ha-list-item`. List and List item now follow `ha-list-base` and `ha-list-item-base`, as the same components, so designs that use them get the update.
 - List item: 16px padding and gap, 12px block padding, small corners, no ripple. State Activated is now Selected, with the quiet primary fill and primary text. The new State Focus shows the quiet neutral fill and the 2px focus outline.
 - List: no padding at the top and bottom.
+- Code Connect: the List and List item templates show `ha-list-base`, `ha-list-item-button` and, for a selected row, `ha-list-item-option`.
 
 ### Feedback and status
 
