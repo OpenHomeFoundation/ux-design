@@ -8,7 +8,7 @@ The kit is a published Figma library of the Home Assistant frontend as it ships 
 
 | Constraint | Consequence for the kit |
 | --- | --- |
-| OHF Figma team is on the Professional plan | Library publishing, branching and Code Connect work. No Variables REST API, so token sync goes through the Figma MCP (Plugin API), not a server-side script. ([Code Connect plans](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect), [Variables API](https://developers.figma.com/docs/rest-api/variables)) |
+| OHF Figma team is on the Professional plan | Library publishing and Code Connect work. Branching does not: Figma offers it on the Organization and Enterprise plans only, so the kit is changed in the main file. No Variables REST API, so token sync goes through the Figma MCP (Plugin API), not a server-side script. ([Code Connect plans](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect), [Variables API](https://developers.figma.com/docs/rest-api/variables)) |
 | Frontend visuals are the source of truth | HomeCore stays a separate file. The kit follows `src/resources/theme/` and the shipped components, not the new design language. |
 | Community members use a duplicate, not the live library | A duplicate is a snapshot; they re-duplicate to get updates. Versioning must be visible inside the file (cover page, changelog page). ([Publish to Community](https://help.figma.com/hc/en-us/articles/360040035974)) |
 | Free Community files are CC BY 4.0 | Matches the open-source nature of the frontend. OHF can add a second license on top but cannot remove attribution. ([Community licensing](https://help.figma.com/hc/en-us/articles/360042296374-Figma-Community-copyright-and-licensing)) |
@@ -80,6 +80,19 @@ Taken on 9 November 2026, for frontend release 20261028.5. Where they differ fro
 | Select (multiple) | A new Selector variant, not a change to Select (dropdown). The label is 14px medium above the field. The field has the form background, a 1px neutral bottom line, small top corners and 12px padding. It holds selected input chips and the Add button (size s, filled, plus icon), wrapping with 8px gaps. |
 | Changes without a visible effect | Gauge card height, the entities card divider and the chip container go into the annotations, not into new variants or examples. Refactors that only drop `hass` and logic that moved to core are left out of the kit. |
 | A release without kit changes | When a frontend release changes nothing the kit shows, the kit version stays the same and nothing is published. state.json takes the new `frontendCommit` and `latestReleaseTag`, so the release check does not open the issue again, and CHANGELOG.md notes the check under the current kit. The Changelog page in Figma is not changed. First used for 20261028.6. |
+
+## Decisions made while building kit 4
+
+Taken on 7 December 2026, for frontend release 20261125.5. Where they differ from earlier decisions, these win.
+
+| Topic | Decision |
+| --- | --- |
+| Where kit 4 was built | In the main file. The Figma MCP can create branches now, but Figma refused: branching needs the Organization or Enterprise plan. Nothing changes for people until the library is published. |
+| A frontend element replaced by a similar one | Update the kit component in place: same component, new look, properties and Source line. Designs that use it stay linked and get the update when the library is published. Rename with `deprecated/` only when there is no successor. First used for List and List item, from `ha-list-item` to `ha-list-item-base`. |
+| Renamed variant values | Renaming a value, like State Activated to Selected, keeps instances linked. They show the new name. |
+| A second line that changes the first | Toast supporting text is a Layout axis (One line, Two lines) with a text property, not a boolean, because the message turns medium and a boolean cannot change font weight. |
+| New visible states | Add a variant when designers need to draw the state: Picker State=Loading. Rare states, like the picker load error, go into the annotation. |
+| Content width variables | The Layout collection holds `content/width-narrow`, `content/width-wide` and `content/gutter`, and the Settings column uses them: 720px with a 16px gutter on each side, edge to edge below 600px. |
 
 ## Sources of truth
 

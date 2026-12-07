@@ -1,9 +1,10 @@
 # Figma Plugin API gotchas
 
-Lessons from building kits 1 to 3. Each one cost at least one failed or wrong run.
+Lessons from building kits 1 to 4. Each one cost at least one failed or wrong run.
 
 ## Calls and pages
 
+- `create_branch` works only on the Organization and Enterprise plans. On the Professional plan it fails, so work in the main file.
 - `use_figma` rolls back every change of a call when the script throws. Fix the error and run the whole call again.
 - Run one call at a time. Parallel calls on the same file interfere.
 - `figma.currentPage = page` is not supported. Use `await figma.setCurrentPageAsync(page)`, once per call. To read another page in the same call, use `await page.loadAsync()`.
@@ -25,6 +26,8 @@ Lessons from building kits 1 to 3. Each one cost at least one failed or wrong ru
 - Set the icon of a nested, exposed Icon button through its `Icon` swap property with `setProperties`. `swapComponent` on the inner instance is reset by the property value.
 - Changing a variant with `setProperties` can reset text overrides on the instance. Set the text properties again afterwards.
 - Never read `componentPropertyDefinitions` on a variant. Read it on the set.
+- `setTextStyleIdAsync` on a text layer in a cloned variant can drop its `componentPropertyReferences`. Check the references after you change a text style, and set them again.
+- A stroke added to a cloned variant can come with `strokesIncludedInLayout = true`, so a hugging frame grows by the stroke width. Set it to `false` for focus outlines.
 - New instances in a plain frame inherit the main component's constraints. Set `constraints = {horizontal: 'MIN', vertical: 'MIN'}` before you resize the parent.
 - A boolean property cannot be inverted, so one boolean cannot hide one layer and show another. To swap an icon for a picture, put both in a fixed-size frame and stack the picture on top, bound to the boolean.
 - An instance cloned from another page into a new component keeps its explicit variable modes, like the Button size mode. Cloning a configured button is faster than building one.
@@ -48,6 +51,7 @@ Lessons from building kits 1 to 3. Each one cost at least one failed or wrong ru
 
 ## Return values
 
+- A script that ends with `return` before a later step still keeps the changes made before the return. Check for missing variables or nodes before you change anything.
 - A `use_figma` result above 48 KB fails, and the call's canvas changes are not kept. Return counts and short samples, not whole trees or full annotation texts.
 
 ## Images
