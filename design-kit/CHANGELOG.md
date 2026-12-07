@@ -2,6 +2,51 @@
 
 One entry per kit version, newest first. The Changelog page in the Figma file has the same text.
 
+## Kit 4, December 2026
+
+Built from the frontend release `20261125.5` (da96e343e7). `@mdi/svg` is still 7.4.47.
+
+### Variables
+
+- Legacy color `state/cover-active-color` is blue in both themes. It was purple.
+- Layout has three new variables: `content/width-narrow` (720px), `content/width-wide` (1280px) and `content/gutter` (16px, an alias of `space/4`).
+
+### Layout and content
+
+- The frontend removed `ha-list` and `ha-list-item`. List and List item now follow `ha-list-base` and `ha-list-item-base`, as the same components, so designs that use them get the update.
+- List item: 16px padding and gap, 12px block padding, small corners, no ripple. State Activated is now Selected, with the quiet primary fill and primary text. The new State Focus shows the quiet neutral fill and the 2px focus outline.
+- List: no padding at the top and bottom.
+- Code Connect: the List and List item templates show `ha-list-base`, `ha-list-item-button` and, for a selected row, `ha-list-item-option`.
+
+### Feedback and status
+
+- Toast: the new Layout Two lines adds a Supporting text property. The message turns medium and the supporting text is font size s in neutral 70.
+- Toast annotation: the toast stays usable above an open dialog, and screen readers hear the message and the supporting text together.
+- Spinner: built on `hac-spinner` from the shared components package. The look is the same. The annotation names the progress bar role and the Loading label.
+
+### Pickers
+
+- Picker: the new State Loading shows a skeleton with small corners over the field.
+- Picker annotation: the load error alert with a retry button, and the list announces how many search results it found.
+
+### Examples
+
+- The Settings column is up to 720px wide with a 16px gutter. It was 600px. The Wide and Docked screens, the Settings grid styles and the Layout page follow.
+- Home Assistant Cloud is now Home Assistant Link, with the link-variant icon.
+
+### Annotations
+
+- Button, Icon button and Button toggle group report pressed. Icon button lists `--ha-icon-button-background`, `--ha-icon-button-border` and `--ha-icon-button-border-radius`.
+- Dialog: the accessible name comes from the header title, and autofocus works inside slotted content.
+- Tab bar: tabs can be sorted by dragging or with Alt+Arrow keys in dashboard edit mode.
+- Data table: the checkboxes are named Select all and Select followed by the row name.
+- Entities card: the title and its icon form the heading, not the whole header row.
+
+### Checked, no change
+
+- Sidebar item end margin, tile icon action area, the media control card pause button and the light card brightness handle: small fixes that the kit does not show.
+- Not in the kit: timer card and more-info, the cover more-info redesign, camera player, add device dialog, startup progress, charts and energy, and the alert card.
+
 ## Kit 3, November 2026
 
 Built from the frontend release `20261028.5` (e32bc0696e). No token changes, and `@mdi/svg` is still 7.4.47.

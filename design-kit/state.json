@@ -1,7 +1,7 @@
 {
- "kitVersion": "20261028.5 / kit 3",
- "frontendCommit": "1ea5f1ab4f487eee3e4042099d3bc8806e0c68fa",
- "latestReleaseTag": "20261028.8",
+ "kitVersion": "20261125.5 / kit 4",
+ "frontendCommit": "da96e343e71a4b6eebcff664a3e6b1eedcc91d48",
+ "latestReleaseTag": "20261125.5",
  "fileLocation": "Open Home Foundation Figma team, file \"Home Assistant Design Kit\" (ask a team admin for the link)",
  "entities": {
   "collections": {
@@ -570,7 +570,10 @@
    "Legacy color/ha-button/neutral-light-color": "VariableID:7:306",
    "Layout/dialog/width-sm": "VariableID:98:2",
    "Layout/dialog/width-md": "VariableID:98:3",
-   "Layout/dialog/width-lg": "VariableID:98:4"
+   "Layout/dialog/width-lg": "VariableID:98:4",
+   "Layout/content/width-narrow": "VariableID:384:268",
+   "Layout/content/width-wide": "VariableID:384:269",
+   "Layout/content/gutter": "VariableID:384:270"
   },
   "textStyles": {
    "Condensed/Light/xs": "S:9b5acf7a42bb9f248d665749b016f018179046e9,",
@@ -928,7 +931,8 @@
    "App shell/Notification badge/Examples": "314:695",
    "Forms/Selector/All selector types": "332:1526",
    "Changelog/Kit 2": "351:2",
-   "Changelog/Kit 3": "372:5427"
+   "Changelog/Kit 3": "372:5427",
+   "Changelog/Kit 4": "386:15590"
   },
   "codeConnect": {
    "attempt": "add_code_connect_map on 51:2 refused: Code connections can only be made in libraries that are in Organization or Enterprise plans"
@@ -1239,7 +1243,16 @@
   "kit3-changelog-page",
   "kit3-prepublish-check",
   "check-20261028.6-no-kit-change",
-  "check-20261028.8-no-kit-change"
+  "check-20261028.8-no-kit-change",
+  "kit4-reconcile-20261125.5",
+  "kit4-variables-cover-blue-content-layout",
+  "kit4-list-item-base-in-place",
+  "kit4-toast-supporting-text",
+  "kit4-picker-loading",
+  "kit4-settings-column-720",
+  "kit4-annotations",
+  "kit4-changelog-page",
+  "kit4-prepublish-check"
  ],
  "legacySkipped": [
   "--rgb-primary-color: rgb triplet, not a colour",

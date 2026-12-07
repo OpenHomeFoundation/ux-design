@@ -229,16 +229,18 @@ add('control-select-menu', '89:62', 'ha-control-select-menu', 'src/components/ha
     disabled_enum('State', ['Default','Hover','Focus','Disabled']),
 ], '<ha-control-select-menu label="${label}" .value=${\'${this._value}\'} .options=${\'${options}\'}${hideLabel}${stateAttr} @selected=${\'${this._valueChanged}\'}>%s</ha-control-select-menu>' % (ICON % 'icon'))
 
-add('list-item', '90:125', 'ha-list-item', 'src/components/ha-list-item.ts', [
-    "const primary = instance.getString('Primary text')",
-    "const secondary = instance.getEnum('Lines', { 'One line': '', 'Two lines': instance.getString('Secondary text') })",
-    "const graphic = instance.getEnum('Graphic', { None: '', Icon: ' graphic=\"icon\"', Avatar: ' graphic=\"avatar\"' })",
+add('list-item', '90:125', 'ha-list-item-button', 'src/components/item/ha-list-item-base.ts', [
+    "const headline = instance.getString('Primary text')",
+    "const supporting = instance.getEnum('Lines', { 'One line': '', 'Two lines': instance.getString('Secondary text') })",
+    "const graphic = instance.getEnum('Graphic', { None: false, Icon: true, Avatar: true })",
     "const meta = instance.getBoolean('Meta')",
-    disabled_enum('State', ['Default','Activated','Disabled'], {'Activated': ' activated'}),
-], '<ha-list-item${secondary ? \' twoline\' : \'\'}${graphic}${meta ? \' hasMeta\' : \'\'}${stateAttr}>${graphic ? figma.html`<ha-svg-icon slot="graphic" .path=${\'${mdiWifi}\'}></ha-svg-icon>` : \'\'}${primary}${secondary ? figma.html`<span slot="secondary">${secondary}</span>` : \'\'}${meta ? figma.html`<ha-svg-icon slot="meta" .path=${\'${mdiChevronRight}\'}></ha-svg-icon>` : \'\'}</ha-list-item>')
+    "// Selected rows are options in a listbox; Focus is an interaction state, not an attribute",
+    "const tag = instance.getEnum('State', { Default: 'ha-list-item-button', Selected: 'ha-list-item-option', Focus: 'ha-list-item-button', Disabled: 'ha-list-item-button' })",
+    disabled_enum('State', ['Default','Selected','Focus','Disabled'], {'Selected': ' selected'}),
+], '<${tag} headline="${headline}"${supporting ? ` supporting-text="${supporting}"` : \'\'}${stateAttr}>${graphic ? figma.html`<ha-svg-icon slot="start" .path=${\'${mdiWifi}\'}></ha-svg-icon>` : \'\'}${meta ? figma.html`<ha-svg-icon slot="end" .path=${\'${mdiChevronRight}\'}></ha-svg-icon>` : \'\'}</${tag}>')
 
-add('list', '90:144', 'ha-list', 'src/components/ha-list.ts', [],
-    '<ha-list>\n  <ha-list-item>Network</ha-list-item>\n  <ha-list-item>Storage</ha-list-item>\n</ha-list>')
+add('list', '90:144', 'ha-list-base', 'src/components/list/ha-list-base.ts', [],
+    '<ha-list-base>\n  <ha-list-item-button headline="Network"></ha-list-item-button>\n  <ha-list-item-button headline="Storage"></ha-list-item-button>\n</ha-list-base>')
 
 add('expansion-panel', '91:186', 'ha-expansion-panel', 'src/components/ha-expansion-panel.ts', [
     "const header = instance.getString('Title')",

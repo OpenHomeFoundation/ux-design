@@ -68,6 +68,6 @@ The section is 40px larger than its content on the right and bottom.
 | Top bar | 56px; title at 36px on wide screens, 84px behind the back arrow, 60px on narrow screens |
 | Sections view | Columns 320 to 500px, gap 32px (8px below 600px), row gap 24px |
 | Section grid | 12 columns, 8px gutter, rows 56px, gap 8px |
-| Settings column | Centered, max 600px; edge to edge without radius below 600px |
+| Settings column | Centered, max 720px (`content/width-narrow`) with a 16px gutter (`content/gutter`); edge to edge without radius below 600px |
 | Data table | Header 56px, rows 52px (72px two-line on narrow screens), 1px divider above each row only |
 | Fab slot | 16px from the bottom and end edges; the button is a Button, size l |
