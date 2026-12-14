@@ -1,7 +1,7 @@
 {
  "kitVersion": "20261125.5 / kit 4",
- "frontendCommit": "da96e343e71a4b6eebcff664a3e6b1eedcc91d48",
- "latestReleaseTag": "20261125.5",
+ "frontendCommit": "048ba8c7e7369839031161fcb7c42347f867dbe3",
+ "latestReleaseTag": "20261125.6",
  "fileLocation": "Open Home Foundation Figma team, file \"Home Assistant Design Kit\" (ask a team admin for the link)",
  "entities": {
   "collections": {
@@ -1252,7 +1252,8 @@
   "kit4-settings-column-720",
   "kit4-annotations",
   "kit4-changelog-page",
-  "kit4-prepublish-check"
+  "kit4-prepublish-check",
+  "check-20261125.6-no-kit-change"
  ],
  "legacySkipped": [
   "--rgb-primary-color: rgb triplet, not a colour",
