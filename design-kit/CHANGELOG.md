@@ -47,6 +47,7 @@ Built from the frontend release `20261125.5` (da96e343e7). `@mdi/svg` is still 7
 - Sidebar item end margin, tile icon action area, the media control card pause button and the light card brightness handle: small fixes that the kit does not show.
 - Not in the kit: timer card and more-info, the cover more-info redesign, camera player, add device dialog, startup progress, charts and energy, and the alert card.
 - Frontend release `20261125.6` (048ba8c7e7), checked on December 14, 2026: entity pictures in map markers are centered, child device lists no longer scroll on their own, and the Matter add device dialog resets when it closes. The kit shows no map markers, tree indicators or Matter dialog, so kit 4 matches this release too.
+- Frontend release `20261125.7` (fdda759a62), checked on December 27, 2026: the device filter loads with numeric device names, and the row buttons on the device page are no longer cut off. The kit shows no device page, so kit 4 matches this release too.
 
 ## Kit 3, November 2026
 
